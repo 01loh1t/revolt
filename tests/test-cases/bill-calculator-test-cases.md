@@ -3,7 +3,7 @@
 **Feature:** Bill calculator. Enter monthly kWh and see the bill split by CEB tariff band.
 **Endpoint:** `POST /api/bill/calculate` (also `GET /api/tariffs`)
 **Owner:** Design, QA and Pitch lead
-**Status:** Ready to run. The backend uses the real CEB data (merged into `main`, 14 Nov 2026). The website uses the real API (`"UseMockApi": false`, #113), so in-app and Swagger checks both test the real numbers. Live app: https://revolt-rb.azurewebsites.net
+**Status:** Ready to run. The backend uses the real CEB data (merged into `main`, 14 Nov 2026). The website uses the real API (`"UseMockApi": false`, #113), so in-app and Swagger checks both test the real numbers. Live app: https://revolt-p1bu.onrender.com
 
 **API test run (14 Nov 2026, `main` at 94c3497, fresh database):** every case checkable through the API **passed** (109 checks across the four files, plus the restart test RD-31). In the Result column, **P (API)** = passed through the API; **API ✓, check on phone** = the numbers passed, and the screen still needs checking. Blank results are phone and screen checks for the phone test run (board #30).
 

@@ -4,9 +4,8 @@
 
 A phone-first web app for Mauritian households: it breaks a CEB electricity bill down band by band, checks whether rooftop solar pays off under the 2026 government scheme, and works out how long a home battery lasts in a cyclone power cut. Built in 24 hours at a hackathon (Theme: *Powered to Live Better*, Mauritius, November 2026).
 
-**Live app:** <https://revolt-rb.azurewebsites.net> (open it on a phone, no account needed)
-**API docs (Swagger):** <https://revolt-api-rb.azurewebsites.net/swagger>
-*Free hosting plan: the first load after a quiet spell can take about 20 seconds.*
+**Live app:** <https://revolt-p1bu.onrender.com> (open it on a phone, no account needed)
+*Free hosting plan: the first load after a quiet spell can take up to a minute while the server wakes up.*
 
 ![Bill calculator, solar check and cyclone mode](docs/screenshots/revolt-screens.png)
 
@@ -41,7 +40,7 @@ In a cyclone the CEB grid goes down, and grid-tied rooftop solar is required to 
 | Weather | OpenWeather API (key kept in user secrets / app settings, never in the repo) |
 | Tests | **xUnit** data integrity tests (36), API checks in CI, manual test cases |
 | CI | **GitHub Actions** on every pull request |
-| Hosting | **Azure App Service** (Linux, free plan): one app for the website, one for the API |
+| Hosting | **Docker** on **Render** (free plan); an Azure App Service script is included too |
 
 ```
 Phone browser ──► Website (Blazor Server) ──► API (/api/...) ──► SQLite (seeded from data/seed)
@@ -120,12 +119,10 @@ Builds, starts both apps with real data, checks the key numbers, opens the site,
 ### Reset the database
 Stop the API, delete `backend/PowerCheck.Api/app.db*`, start it again: it reseeds from `data/seed/`.
 
-## Deploy (Azure)
-```bash
-az login --use-device-code
-powershell -ExecutionPolicy Bypass -File scripts\deploy-azure.ps1 -Suffix <your-suffix>
-```
-[`scripts/deploy-azure.ps1`](scripts/deploy-azure.ps1) creates (or reuses) the two App Service apps, publishes the API and the website, sets `ApiBaseUrl` and WebSockets (needed by Blazor Server), and checks the bill for 200 kWh.
+## Deploy
+**Render (live app):** the repo has a [`Dockerfile`](Dockerfile) and a [`render.yaml`](render.yaml) Blueprint. One free web service runs both apps: the API on an internal port and the website on the public one. On Render: **New → Blueprint**, pick this repo, optionally set `OpenWeather__ApiKey`, deploy.
+
+**Azure App Service (alternative):** [`scripts/deploy-azure.ps1`](scripts/deploy-azure.ps1) creates two Linux App Service apps (API and website), publishes both, sets `ApiBaseUrl` and WebSockets (needed by Blazor Server), and checks the bill for 200 kWh.
 
 ## Limits and future ideas
 - **Login per household**, so each family keeps its own readings (today readings are one shared list for the demo).
@@ -150,6 +147,7 @@ Built in 24 hours by a team of five. **My role: backend lead** (API, bill and so
 | `tests/PowerCheck.DataTests/` | 36 automated data integrity tests (run in CI) |
 | `tests/test-cases/` | Manual test cases with expected results |
 | `scripts/` | `check-app.ps1`, `phone-test.ps1`, `deploy-azure.ps1` |
+| `Dockerfile`, `render.yaml`, `deploy/` | Container and Render setup for the live app |
 | `docs/api-contract.md` | API endpoints, rules and change history |
 | `docs/decision-log.md` | Key decisions with times |
 | `docs/logo/` | ReVolt logo files |

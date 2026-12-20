@@ -12,7 +12,7 @@
 | Item | Value |
 |---|---|
 | Base URL (local) | `http://localhost:5012` |
-| Base URL (live) | `https://revolt-api-rb.azurewebsites.net` (Azure App Service). Swagger: `/swagger` |
+| Base URL (local) | `http://localhost:5012`. Swagger: `/swagger` (the live API runs inside the Render service, not public) |
 | Prefix | All endpoints start with `/api` |
 | Format | JSON, property names in `camelCase` |
 | Money | Mauritian rupees (`Rs`), decimal, rounded to 2 places. **Frontend: always display with `F2`** (e.g. `value.ToString("F2")`), because SQLite returns `12.8` for `12.80`. |
