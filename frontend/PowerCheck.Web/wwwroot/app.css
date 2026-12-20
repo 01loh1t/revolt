@@ -1,0 +1,317 @@
+h1:focus {
+    outline: none;
+}
+
+.valid.modified:not([type=checkbox]) {
+    outline: 1px solid #26b050;
+}
+
+.invalid {
+    outline: 1px solid #e50000;
+}
+
+.validation-message {
+    color: #e50000;
+}
+
+.blazor-error-boundary {
+    background: url(data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNTYiIGhlaWdodD0iNDkiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgeG1sbnM6eGxpbms9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkveGxpbmsiIG92ZXJmbG93PSJoaWRkZW4iPjxkZWZzPjxjbGlwUGF0aCBpZD0iY2xpcDAiPjxyZWN0IHg9IjIzNSIgeT0iNTEiIHdpZHRoPSI1NiIgaGVpZ2h0PSI0OSIvPjwvY2xpcFBhdGg+PC9kZWZzPjxnIGNsaXAtcGF0aD0idXJsKCNjbGlwMCkiIHRyYW5zZm9ybT0idHJhbnNsYXRlKC0yMzUgLTUxKSI+PHBhdGggZD0iTTI2My41MDYgNTFDMjY0LjcxNyA1MSAyNjUuODEzIDUxLjQ4MzcgMjY2LjYwNiA1Mi4yNjU4TDI2Ny4wNTIgNTIuNzk4NyAyNjcuNTM5IDUzLjYyODMgMjkwLjE4NSA5Mi4xODMxIDI5MC41NDUgOTIuNzk1IDI5MC42NTYgOTIuOTk2QzI5MC44NzcgOTMuNTEzIDI5MSA5NC4wODE1IDI5MSA5NC42NzgyIDI5MSA5Ny4wNjUxIDI4OS4wMzggOTkgMjg2LjYxNyA5OUwyNDAuMzgzIDk5QzIzNy45NjMgOTkgMjM2IDk3LjA2NTEgMjM2IDk0LjY3ODIgMjM2IDk0LjM3OTkgMjM2LjAzMSA5NC4wODg2IDIzNi4wODkgOTMuODA3MkwyMzYuMzM4IDkzLjAxNjIgMjM2Ljg1OCA5Mi4xMzE0IDI1OS40NzMgNTMuNjI5NCAyNTkuOTYxIDUyLjc5ODUgMjYwLjQwNyA1Mi4yNjU4QzI2MS4yIDUxLjQ4MzcgMjYyLjI5NiA1MSAyNjMuNTA2IDUxWk0yNjMuNTg2IDY2LjAxODNDMjYwLjczNyA2Ni4wMTgzIDI1OS4zMTMgNjcuMTI0NSAyNTkuMzEzIDY5LjMzNyAyNTkuMzEzIDY5LjYxMDIgMjU5LjMzMiA2OS44NjA4IDI1OS4zNzEgNzAuMDg4N0wyNjEuNzk1IDg0LjAxNjEgMjY1LjM4IDg0LjAxNjEgMjY3LjgyMSA2OS43NDc1QzI2Ny44NiA2OS43MzA5IDI2Ny44NzkgNjkuNTg3NyAyNjcuODc5IDY5LjMxNzkgMjY3Ljg3OSA2Ny4xMTgyIDI2Ni40NDggNjYuMDE4MyAyNjMuNTg2IDY2LjAxODNaTTI2My41NzYgODYuMDU0N0MyNjEuMDQ5IDg2LjA1NDcgMjU5Ljc4NiA4Ny4zMDA1IDI1OS43ODYgODkuNzkyMSAyNTkuNzg2IDkyLjI4MzcgMjYxLjA0OSA5My41Mjk1IDI2My41NzYgOTMuNTI5NSAyNjYuMTE2IDkzLjUyOTUgMjY3LjM4NyA5Mi4yODM3IDI2Ny4zODcgODkuNzkyMSAyNjcuMzg3IDg3LjMwMDUgMjY2LjExNiA4Ni4wNTQ3IDI2My41NzYgODYuMDU0N1oiIGZpbGw9IiNGRkU1MDAiIGZpbGwtcnVsZT0iZXZlbm9kZCIvPjwvZz48L3N2Zz4=) no-repeat 1rem/1.8rem, #b32121;
+    padding: 1rem 1rem 1rem 3.7rem;
+    color: white;
+}
+
+    .blazor-error-boundary::after {
+        content: "An error has occurred."
+    }
+
+.darker-border-checkbox.form-check-input {
+    border-color: #929292;
+}
+
+.form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
+    color: var(--bs-secondary-color);
+    text-align: end;
+}
+
+.form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
+    text-align: start;
+}
+
+/* Page content: no top bar any more; room at the bottom for the bottom bar */
+.page-content {
+    padding: 12px 16px 88px;
+}
+
+/* Small "ReVolt" at the top right of every page */
+.brand-header {
+    text-align: right;
+    font-size: 14px;
+    color: var(--mud-palette-text-secondary);
+    margin-bottom: 8px;
+}
+
+/* Bottom bar: always white, fixed at the bottom, 4 equal tabs */
+.bottom-bar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 1100;
+    display: flex;
+    background: var(--mud-palette-surface);
+    border-top: 1px solid var(--mud-palette-lines-default);
+    padding-bottom: env(safe-area-inset-bottom); /* space for the iPhone home bar */
+}
+
+.bottom-tab {
+    flex: 1;
+    min-height: 56px; /* big tap target (Section 6: 44–48 px or more) */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    color: var(--mud-palette-text-secondary);
+    text-decoration: none;
+}
+
+    .bottom-tab.active {
+        color: var(--mud-palette-primary);
+        font-weight: 600;
+    }
+
+/* Section 6: tap targets at least 48 px high */
+.tap-48 {
+    min-height: 48px;
+}
+
+/* Bill result: space between band rows */
+.band-row {
+    margin-bottom: 16px;
+}
+
+/* Readings: simple bar chart (last 6 months) */
+.bar-chart {
+    display: flex;
+    align-items: flex-end;
+    gap: 8px;
+    height: 160px;
+}
+
+.bar-col {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+}
+
+.bar {
+    width: 100%;
+    max-width: 40px;
+    border-radius: 6px 6px 0 0;
+    background: var(--mud-palette-primary);
+}
+
+.bar-value, .bar-label {
+    font-size: 12px;
+}
+
+.bar-value {
+    margin-bottom: 4px;
+}
+
+.bar-label {
+    margin-top: 4px;
+    color: var(--mud-palette-text-secondary);
+}
+
+/* Readings list: rows at least 48 px high (Section 6) */
+.reading-row {
+    min-height: 56px;
+}
+
+/* ---------- ReVolt card styles (new wireframes) ---------- */
+
+/* Dark green card: big results ("Rs 1,216.75", "Save Rs X a month", "About X hours") */
+.card-dark {
+    background: var(--mud-palette-tertiary);
+    color: #ffffff;
+    border-radius: 16px;
+    padding: 16px;
+}
+
+    .card-dark .highlight {
+        color: var(--mud-palette-secondary); /* yellow numbers on dark green */
+    }
+
+/* Light green card: inputs and info boxes ("Where to find kWh", "Your battery") */
+.card-tint {
+    background: #EEF6EF;
+    border-radius: 16px;
+    padding: 16px;
+}
+
+/* Cyclone: each appliance row is a grid with 3 fixed columns: name | watts | hours.
+   The name column takes the free space and wraps, so the other two never move or get cut off. */
+.appliance-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 48px 88px;
+    column-gap: 8px;
+    align-items: center;
+    min-height: 56px; /* Section 6: tap targets 48 px or more */
+}
+
+    .appliance-row.appliance-header {
+        min-height: auto;
+        margin-bottom: 4px;
+    }
+
+/* Long names (e.g. "USB-C charger (phone or laptop)") wrap onto 2 lines instead of pushing the row wider */
+.appliance-name,
+.appliance-name * {
+    min-width: 0;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+/* Watts: small, grey, right-aligned, always on one line */
+.appliance-watts {
+    font-size: 12px;
+    text-align: right;
+    white-space: nowrap;
+    color: var(--mud-palette-text-secondary);
+}
+
+    .appliance-watts.appliance-hours-title {
+        text-align: left;
+    }
+
+/* Hours box: always fills its 88 px column */
+.appliance-hours {
+    width: 100%;
+    min-width: 0;
+}
+
+/* ---------- Bill page (new wireframes 2 & 3) ---------- */
+
+/* Big kWh number in the input box */
+.kwh-big input {
+    font-size: 28px;
+    font-weight: 600;
+}
+
+/* "Where to find kWh": a mini CEB bill */
+.bill-sample {
+    background: var(--mud-palette-surface);
+    border-radius: 8px;
+    padding: 8px 12px;
+}
+
+/* The highlighted number on the mini bill */
+.bill-sample-value {
+    background: #FFF3BF;
+    font-weight: 600;
+    padding: 0 4px;
+    border-radius: 4px;
+}
+
+/* Bar under each tariff band (width and darkness set per band in Home.razor) */
+.band-bar {
+    height: 6px;
+    border-radius: 3px;
+    background: var(--mud-palette-primary);
+    margin-top: 4px;
+}
+
+/* ---------- Welcome screen (wireframe 1) ---------- */
+
+/* Covers the whole screen, above the bottom bar, until "Get started" */
+.welcome {
+    position: fixed;
+    inset: 0;
+    z-index: 1300;
+    background: var(--mud-palette-tertiary); /* dark green */
+    color: #ffffff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 24px 24px calc(24px + env(safe-area-inset-bottom));
+    text-align: center;
+}
+
+/* Logo, name and tagline in the middle */
+.welcome-middle {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+}
+
+.welcome-logo {
+    width: 96px;
+    height: 96px;
+    border-radius: 22px;
+}
+
+.welcome-title {
+    font-size: 40px;
+    font-weight: 700;
+    margin: 0;
+}
+
+    .welcome-title .v {
+        color: var(--mud-palette-secondary); /* yellow V, like the logo */
+    }
+
+.welcome-tagline {
+    font-size: 16px;
+    line-height: 1.5;
+    max-width: 300px;
+    margin: 0;
+}
+
+/* Button and note at the bottom, where thumbs reach */
+.welcome-bottom {
+    width: 100%;
+    max-width: 400px;
+}
+
+.welcome-note {
+    font-size: 14px;
+    margin: 12px 0 0;
+    opacity: 0.9;
+}
+
+/* ---------- Polish (#9): match the wireframes on every page ---------- */
+
+/* Buttons in normal text ("Add reading", "See solar savings"), not ALL CAPS, like the wireframes */
+.mud-button-root {
+    text-transform: none;
+}
+
+/* Big yellow result ("Up to about 4.1 days"): smaller on small phones so it doesn't wrap and get cut */
+.result-big {
+    font-size: clamp(1.6rem, 8vw, 2.125rem) !important;
+    font-weight: 700 !important;
+    line-height: 1.2 !important;
+}
+
+/* Small phones (iPhone SE, 320 px): give appliance names more room */
+@media (max-width: 360px) {
+    .appliance-row {
+        column-gap: 4px;
+    }
+
+    /* Smaller name text, and less space around the tick box */
+    .appliance-name .mud-typography {
+        font-size: 14px;
+        line-height: 1.3;
+    }
+
+    .appliance-name .mud-icon-button {
+        padding: 6px;
+    }
+}
