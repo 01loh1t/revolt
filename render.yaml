@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: revolt
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /
+    envVars:
+      - key: OpenWeather__ApiKey   # optional: without it the cyclone page uses the saved real forecast
+        sync: false
