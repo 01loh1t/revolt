@@ -135,7 +135,7 @@ Built with **Claude (Anthropic)** as a coding assistant. On the backend, I gave 
 **Every number in the app comes from the sourced files in `data/`, not from AI.**
 
 ## Team
-Built in 24 hours by a team of five. **My role: backend lead** (API, bill and solar calculations, readings and cyclone endpoints, OpenWeather outlook). Worked closely with **Vihaan Seetohul** (data lead) and **Rohini Devi Beegoo** (frontend).
+Built in 24 hours by a team of five. **My role: backend lead** (API, bill and solar calculations, readings and cyclone endpoints, OpenWeather outlook). Worked closely with **Anikait Vihaan Seetohul** (data lead) and **Rohini Devi Beegoo** (frontend).
 
 ## Repo layout
 | Folder / file | Use |
